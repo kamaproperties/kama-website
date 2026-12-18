@@ -111,7 +111,7 @@
     }
   } catch (e) {}
 
-  // ---- interest form (FormSubmit) ----
+  // ---- interest form (Web3Forms) ----
   document.querySelectorAll('form[data-eoi]').forEach((form) => {
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
@@ -123,10 +123,8 @@
         : { sending: 'Sending…', sent: 'Sent', fail: 'Something went wrong — please email us at info@kamaproperties.net.' };
       const orig = btn.textContent; btn.textContent = T.sending; btn.disabled = true;
       try {
-        // FormSubmit's script endpoint (/ajax/) answers with JSON; the plain form
-        // address answers with a redirect to a web page, which fetch cannot read.
-        const url = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
-        const res = await fetch(url, {
+        // Web3Forms answers a JSON post with { success: true } once the email is sent.
+        const res = await fetch(form.action, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify(Object.fromEntries(new FormData(form)))

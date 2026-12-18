@@ -22,4 +22,4 @@ Any scene can carry real footage. Add a video inside the scene, keeping the imag
 The player tags the scene `has-video`, which hides the still and disables the pan animation for that scene.
 
 ## Forms
-Interest forms (`index.html`, `index-ar.html`) post to FormSubmit, delivering to info@kamaproperties.net.
+Interest forms (`index.html`, `index-ar.html`) post to Web3Forms, delivering to info@kamaproperties.net.
