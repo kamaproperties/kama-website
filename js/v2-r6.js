@@ -123,8 +123,17 @@
         : { sending: 'Sending…', sent: 'Sent', fail: 'Something went wrong — please email us at info@kamaproperties.net.' };
       const orig = btn.textContent; btn.textContent = T.sending; btn.disabled = true;
       try {
-        const res = await fetch(form.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) });
+        // FormSubmit's script endpoint (/ajax/) answers with JSON; the plain form
+        // address answers with a redirect to a web page, which fetch cannot read.
+        const url = form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        });
         if (!res.ok) throw new Error();
+        const data = await res.json();
+        if (String(data.success) !== 'true') throw new Error();
         form.reset(); if (ok) ok.classList.add('show');
         btn.textContent = T.sent;
         setTimeout(() => { btn.textContent = orig; btn.disabled = false; }, 3000);
